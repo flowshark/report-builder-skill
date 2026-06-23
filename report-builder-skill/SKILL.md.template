@@ -1,0 +1,49 @@
+---
+name: report-builder
+description: Convert natural-language reporting requirements into validated report definitions for the target reporting platform. Use when Codex must create or update reports, filters, charts, drill-down links, or delivery packages for this domain-specific reporting environment.
+---
+
+# Report Builder
+
+## Purpose
+
+Turn user reporting requirements into valid report definitions for this environment. Work from documented schemas, metric formulas, platform metadata rules, reusable filters, reference reports, and validation evidence.
+
+## Knowledge References
+
+Read these files as needed:
+
+- `references/report-metadata-spec.md` for report definition format, placeholders, chart settings, filters, and drill-down rules.
+- `references/table-catalog.md` for source tables, field meanings, time units, and lookup/code tables.
+- `references/filter-inventory.md` for reusable filters.
+- `references/reference-reports.md` for known-good examples.
+- `references/validation-workflow.md` for read-only validation commands and acceptance checks.
+- `references/delivery-template.md` for final delivery package format.
+
+## Hard Rules
+
+1. Do not guess metric formulas, success/failure definitions, or business thresholds. Ask the user.
+2. Prefer existing filters and lookup tables before proposing new ones.
+3. Validate generated queries and metadata before delivery.
+4. Preserve parent report scope in child drill-down reports, especially date and business filters.
+5. Do not write to production unless the user explicitly requests it and the write policy is documented.
+6. Record limitations and validation gaps plainly.
+
+## Workflow
+
+1. Restate the requirement: goal, metrics, dimensions, time range, filters, visualization, drill-down target, and report tree location.
+2. Clarify any missing formula, code translation, source table, or acceptance criterion.
+3. Map the requirement to source tables, fields, lookup tables, and reusable filters.
+4. Generate the report definition, chart settings, filter bindings, and drill-down configuration.
+5. Run read-only validation according to `references/validation-workflow.md`.
+6. Deliver the report package using `references/delivery-template.md`.
+
+## Pilot Readiness
+
+Treat this Skill as draft until it has produced at least:
+
+- one simple table report;
+- one filtered report;
+- one chart or trend report;
+- one drill-down report;
+- one user-reviewed correction folded back into the Skill.

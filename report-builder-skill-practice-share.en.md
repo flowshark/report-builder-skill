@@ -1,0 +1,17 @@
+# Building Custom Report Skills: A Practical Case Study
+
+Over roughly one week, we worked through a complete reporting automation practice. We started by turning scattered manuals, supplemental notes, reference reports, and platform rules into a `report-builder` Skill. Then we tested and refined it through seven real report-building tasks. After that, we scaled the method to 249 multidimensional pivot-style reports across 4G, 5G, and IMS scenarios, including deep drill-down links between parent and child reports.
+
+The most important lesson was not that AI can write SQL. The real lesson was that a domain expert's working method can be captured as a reusable process. Reporting requests often sound simple at first: show a trend, compare regions, rank abnormal causes, split by product, or drill into details. But a working report also depends on many hidden decisions: which source table is authoritative, what each field means, how status codes should be translated, how success rate is calculated, and how date filters should be carried into child reports.
+
+If those decisions are guessed, the result can be dangerous. A report may run successfully and still mislead the business. That is why the Skill was designed to ask questions when formulas were unclear, reuse existing filters when possible, validate generated definitions before delivery, and record known limitations instead of hiding them.
+
+Our method was to first teach the Skill how to learn. The first step was not batch generation. It was building a compact knowledge base: platform metadata rules, raw data tables, filter inventory, reference reports, validation commands, and known pitfalls. The second step was to create a small set of pilot reports that covered different report shapes: simple tables, filtered reports, trend charts, comparison charts, single-parameter drill-downs, and multi-parameter drill-downs. Every correction from the user became a new rule in the Skill.
+
+Once those rules stabilized, the 249 reports were no longer 249 separate creative tasks. They became a structured design matrix: business subject, metric, dimension, time grain, filter set, display style, and drill-down target. This made the work faster and more reliable. Instead of repeating the same decisions by hand, we generated report families from stable patterns and then validated each unique structure.
+
+The same approach can be reused far beyond telecom. In e-commerce, a team could build a Report-Builder Skill around orders, products, channels, members, refunds, and conversion metrics. In manufacturing, the Skill could learn equipment, processes, output, defects, downtime, and root causes. In financial risk control, it could learn customers, transactions, rule hits, risk levels, and review outcomes. The database, field names, lookup tables, and formulas will change, but the learning path is reusable.
+
+The broader value is that a Skill can preserve the way experts onboard new collaborators. It does not remove business review. It makes review more precise. The Skill knows when to ask, what evidence to provide, and which assumptions are unsafe. After several real tasks, the team gains a repeatable way to create many custom reports while keeping rules, validation evidence, and human checkpoints visible.
+
+This is more robust than a one-off script and more scalable than configuring every report manually. It is a practical pattern for teams that need many domain-specific reports but cannot afford to lose control over metric definitions and data quality.
